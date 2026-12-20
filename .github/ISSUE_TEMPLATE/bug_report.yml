@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible problem with ThreadCast.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "For suspected vulnerabilities, follow SECURITY.md and arrange a private report. Do not post keys, secrets, or production data."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of python threadcast.py --version (or the zipapp equivalent).
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, source or zipapp, sender/receiver roles, and relevant filesystem/network setup. Remove private host details.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide a minimal example with disposable files and sanitised configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove secrets, sensitive paths, peer identities, and production data before posting.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and removed sensitive information from this report.
+          required: true
